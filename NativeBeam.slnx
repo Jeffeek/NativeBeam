@@ -24,6 +24,9 @@
     <File Path=".github/workflows/nuget-activity-monitor.yml" />
     <File Path=".github/workflows/publish.yml" />
   </Folder>
+  <Folder Name="/Solution Items/github/workflows/dotnet-setup/">
+    <File Path=".github/actions/dotnet-setup/action.yml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/NativeBeam.Pdf/NativeBeam.Pdf.csproj" />
   </Folder>
