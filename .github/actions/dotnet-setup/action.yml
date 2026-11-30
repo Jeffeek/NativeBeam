@@ -8,6 +8,12 @@ inputs:
   solution-file:
     description: 'Solution file to restore and build'
     default: 'NativeBeam.slnx'
+  install-chrome:
+    description: 'Install Chromium and export CHROME_PATH (needed by render tests)'
+    default: 'true'
+  build:
+    description: 'Build the solution in Release after restore'
+    default: 'true'
 
 outputs:
   dotnet-version:
@@ -25,6 +31,18 @@ runs:
           11.0.x
           10.0.x
 
+    - name: Install Chromium
+      id: chrome
+      if: inputs.install-chrome == 'true'
+      uses: browser-actions/setup-chrome@v2
+      with:
+        chrome-version: stable
+
+    - name: Export CHROME_PATH
+      if: inputs.install-chrome == 'true'
+      shell: bash
+      run: echo "CHROME_PATH=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+
     - name: Cache NuGet packages
       uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v5.0.3
       with:
@@ -38,5 +56,6 @@ runs:
       run: dotnet restore ${{ inputs.solution-file }}
 
     - name: Build (Release)
+      if: inputs.build == 'true'
       shell: bash
       run: dotnet build ${{ inputs.solution-file }} -c Release --no-restore

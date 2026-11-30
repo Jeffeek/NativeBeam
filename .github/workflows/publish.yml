@@ -27,9 +27,13 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
+    environment:
+      name: nuget
+      url: https://www.nuget.org/profiles/Jeffeek
     permissions:
       contents: write
       packages: write
+      id-token: write  # Required for OIDC token exchange
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -55,35 +59,13 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Resolved version: $version"
 
-      - name: Set up .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      - name: Setup .NET environment
+        uses: ./.github/actions/dotnet-setup
         with:
-          dotnet-version: |
-            11.0.x
-            10.0.x
-
-      - name: Cache NuGet packages
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.nuget/packages
-          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
-          restore-keys: |
-            ${{ runner.os }}-nuget-
-
-      - name: Restore
-        run: dotnet restore NativeBeam.slnx
+          build: 'false'
 
       - name: Build
         run: dotnet build NativeBeam.slnx --no-restore -c Release /p:Version=${{ steps.version.outputs.version }}
-
-      - name: Install Chromium
-        id: chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-
-      - name: Export CHROME_PATH
-        run: echo "CHROME_PATH=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
 
       - name: Test
         run: dotnet test --solution NativeBeam.slnx -c Release --no-build --verbosity normal
@@ -127,16 +109,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Push to NuGet.org
+      - name: NuGet login (OIDC → short-lived API key)
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.push_to_nuget }}
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          if [[ -z "$NUGET_API_KEY" ]]; then
-            echo "::warning::NUGET_API_KEY secret not configured; skipping push. Artifact 'nupkg-${{ steps.version.outputs.version }}' is available for manual upload."
-            exit 0
-          fi
-          dotnet nuget push 'artifacts/*.nupkg' \
-            --api-key "$NUGET_API_KEY" \
-            --source https://api.nuget.org/v3/index.json \
-            --skip-duplicate
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: nuget-login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Publish to NuGet.org
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.push_to_nuget }}
+        run: >
+          dotnet nuget push ./artifacts/*.nupkg
+          --source "https://api.nuget.org/v3/index.json"
+          --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
+          --skip-duplicate
+        timeout-minutes: 10
