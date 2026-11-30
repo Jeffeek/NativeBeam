@@ -43,16 +43,6 @@ jobs:
       - name: Setup .NET environment
         uses: ./.github/actions/dotnet-setup
 
-      - name: Install Chromium
-        id: chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-
-      - name: Export CHROME_PATH
-        shell: bash
-        run: echo "CHROME_PATH=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
-
       - name: Test
         run: dotnet test NativeBeam.slnx -c Release --no-build --verbosity normal
         timeout-minutes: 12
@@ -76,16 +66,6 @@ jobs:
 
       - name: Setup .NET environment
         uses: ./.github/actions/dotnet-setup
-
-      - name: Install Chromium
-        id: chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-
-      - name: Export CHROME_PATH
-        shell: bash
-        run: echo "CHROME_PATH=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
 
       - name: Run tests with coverage
         run: >-
