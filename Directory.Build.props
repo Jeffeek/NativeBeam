@@ -1,4 +1,4 @@
-<Project>
+﻿<Project>
 
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
@@ -25,7 +25,7 @@
 
     <!-- Version is rewritten in place by scripts/release.{sh,ps1};
          keep the tag on a single line so the regex/sed substitution works. -->
-    <Version>0.1.0-rc1</Version>
+    <Version>0.1.0</Version>
     <!-- Generate XML docs alongside every assembly. CS1591 (missing XML on
          public member) is silenced globally; we still write docs on the
          user-facing surface (IPdfRenderer, AotPdfRenderer, PdfOptions). -->
