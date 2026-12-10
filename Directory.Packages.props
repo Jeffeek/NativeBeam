@@ -7,9 +7,9 @@
     <!-- Library: NativeBeam.Pdf -->
     <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
     <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
-    <PackageVersion Include="System.IO.Pipelines" Version="11.0.0" />
-    <PackageVersion Include="System.Text.Encodings.Web" Version="11.0.0" />
-    <PackageVersion Include="System.Text.Json" Version="11.0.0" />
+    <PackageVersion Include="System.IO.Pipelines" Version="11.0.1" />
+    <PackageVersion Include="System.Text.Encodings.Web" Version="11.0.1" />
+    <PackageVersion Include="System.Text.Json" Version="11.0.1" />
     <!-- Tests: NativeBeam.Pdf.Tests -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
