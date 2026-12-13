@@ -65,9 +65,9 @@ public sealed class PdfRendererTests(BrowserFixture fixture, ITestOutputHelper o
 
         // Integration test: persist the artifact under a temp folder so failing
         // CI runs can attach it as a build artifact for inspection.
-        var dir = Path.Combine(Path.GetTempPath(), "nativebeam-tests");
+        var dir = Path.Join(Path.GetTempPath(), "nativebeam-tests");
         Directory.CreateDirectory(dir);
-        var path = Path.Combine(dir, $"external-{Guid.NewGuid():N}.pdf");
+        var path = Path.Join(dir, $"external-{Guid.NewGuid():N}.pdf");
         await File.WriteAllBytesAsync(path, pdf, TestContext.Current.CancellationToken);
 
         Assert.True(File.Exists(path), $"Expected PDF artifact at {path}.");

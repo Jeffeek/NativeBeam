@@ -1,3 +1,4 @@
+using System.Globalization;
 using NativeBeam.Pdf;
 using Scriban;
 using Scriban.Runtime;
@@ -75,7 +76,7 @@ var lines = new ScriptArray
 var invoice = new ScriptObject
 {
     ["number"]   = "INV-2026-0042",
-    ["issued"]   = DateTime.UtcNow.ToString("yyyy-MM-dd"),
+    ["issued"]   = DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
     ["customer"] = "ACME Robotics, Inc.",
     ["lines"]    = lines,
     ["total"]    = "7,497.00",
@@ -90,10 +91,10 @@ var html = await template.RenderAsync(context);
 await using var renderer = new AotPdfRenderer();
 var pdf = await renderer.RenderHtmlAsync(html, PdfOptions.Default);
 
-var output = Path.Combine(AppContext.BaseDirectory, "invoice.pdf");
+var output = Path.Join(AppContext.BaseDirectory, "invoice.pdf");
 await File.WriteAllBytesAsync(output, pdf);
 
-Console.Out.WriteLine(string.Create(System.Globalization.CultureInfo.InvariantCulture,
+Console.Out.WriteLine(string.Create(CultureInfo.InvariantCulture,
     $"Wrote {pdf.Length:N0} bytes to {output}"));
 return 0;
 

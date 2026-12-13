@@ -15,7 +15,7 @@ await using var renderer = new AotPdfRenderer();
 
 var pdf = await renderer.RenderHtmlAsync(html, PdfOptions.Default);
 
-var output = Path.Combine(AppContext.BaseDirectory, "out.pdf");
+var output = Path.Join(AppContext.BaseDirectory, "out.pdf");
 await File.WriteAllBytesAsync(output, pdf);
 
 Console.WriteLine($"Wrote {pdf.Length:N0} bytes to {output}");

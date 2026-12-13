@@ -38,7 +38,7 @@ public sealed class ChromeLauncher : IAsyncDisposable
         var executable = options.ExecutablePath ?? ResolveExecutable()
             ?? throw new CdpException("Could not locate a Chromium-based browser. Set ChromeLaunchOptions.ExecutablePath.");
 
-        var userDataDir = Path.Combine(Path.GetTempPath(), "nativebeam-" + Guid.NewGuid().ToString("N"));
+        var userDataDir = Path.Join(Path.GetTempPath(), "nativebeam-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(userDataDir);
 
         var psi = new ProcessStartInfo(executable)
@@ -120,14 +120,14 @@ public sealed class ChromeLauncher : IAsyncDisposable
             var pfx86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
             var lad = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             return FirstExisting(
-                Path.Combine(pf, "Google", "Chrome", "Application", "chrome.exe"),
-                Path.Combine(pfx86, "Google", "Chrome", "Application", "chrome.exe"),
-                Path.Combine(lad, "Google", "Chrome", "Application", "chrome.exe"),
-                Path.Combine(pf, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-                Path.Combine(pfx86, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-                Path.Combine(lad, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-                Path.Combine(pf, "Microsoft", "Edge", "Application", "msedge.exe"),
-                Path.Combine(pfx86, "Microsoft", "Edge", "Application", "msedge.exe"));
+                Path.Join(pf, "Google", "Chrome", "Application", "chrome.exe"),
+                Path.Join(pfx86, "Google", "Chrome", "Application", "chrome.exe"),
+                Path.Join(lad, "Google", "Chrome", "Application", "chrome.exe"),
+                Path.Join(pf, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
+                Path.Join(pfx86, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
+                Path.Join(lad, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
+                Path.Join(pf, "Microsoft", "Edge", "Application", "msedge.exe"),
+                Path.Join(pfx86, "Microsoft", "Edge", "Application", "msedge.exe"));
         }
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
