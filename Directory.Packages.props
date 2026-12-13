@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Library: NativeBeam.Pdf -->
-    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
     <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
     <PackageVersion Include="System.IO.Pipelines" Version="11.0.1" />
     <PackageVersion Include="System.Text.Encodings.Web" Version="11.0.1" />
