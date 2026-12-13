@@ -104,7 +104,7 @@ internal sealed class CdpConnection : IAsyncDisposable
         var subscription = new CdpEventSubscription(
             method,
             sessionId,
-            _ => _subscriptions.TryRemove(token, out CdpEventSubscription? _));
+            _ => _subscriptions.TryRemove(token, out var _));
         _subscriptions[token] = subscription;
         return subscription;
     }
@@ -166,7 +166,9 @@ internal sealed class CdpConnection : IAsyncDisposable
         }
         finally
         {
+#pragma warning disable CS8601 // Possible null reference assignment.
             _pending.TryRemove(id, out _);
+#pragma warning restore CS8601 // Possible null reference assignment.
         }
     }
 
@@ -244,14 +246,7 @@ internal sealed class CdpConnection : IAsyncDisposable
             return;
         }
 
-        if (root.TryGetProperty("result", out var resultElement))
-        {
-            tcs.TrySetResult(resultElement.Clone());
-        }
-        else
-        {
-            tcs.TrySetResult(default);
-        }
+        tcs.TrySetResult(root.TryGetProperty("result", out var resultElement) ? resultElement.Clone() : default);
     }
 
     private void DispatchEvent(JsonElement root)
@@ -280,9 +275,8 @@ internal sealed class CdpConnection : IAsyncDisposable
             paramsClone = paramsElement.Clone();
         }
 
-        foreach (var kvp in _subscriptions)
+        foreach (var (key, sub) in _subscriptions)
         {
-            var sub = kvp.Value;
             if (!string.Equals(sub.Method, method, StringComparison.Ordinal))
             {
                 continue;
@@ -292,7 +286,7 @@ internal sealed class CdpConnection : IAsyncDisposable
                 continue;
             }
 
-            if (_subscriptions.TryRemove(kvp.Key, out _))
+            if (_subscriptions.TryRemove(key, out _))
             {
                 sub.TryComplete(paramsClone);
             }
