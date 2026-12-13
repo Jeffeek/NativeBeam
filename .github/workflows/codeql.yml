@@ -53,6 +53,11 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           queries: security-and-quality
+          config: |
+            paths-ignore:
+              - '**/obj/**'
+              - '**/tests/**'
+              - '**/samples/**'
 
       - name: Build (csharp only)
         if: matrix.language == 'csharp'
